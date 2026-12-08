@@ -53,6 +53,21 @@ An analysis of **real Dutch import data** for power converters and power supplie
 - **Break-even value density** = (air − sea freight per kg) ÷ (10% cost of capital × 35 days saved ÷ 365).
 - **Import VAT** = 21% × (value + duty). Without the licence, it is refunded about 55 days later through the monthly return.
 
+## How I built this with AI
+
+- **Framing.** I used Claude to turn a logistics coordinator job description (inbound from Asia into the Netherlands) into a question a real importer asks: when is flying worth it, and what does customs and VAT do to the cash?
+- **Finding real data.** The AI found the right Eurostat Comext dataset (EU imports by transport mode) and pulled the Dutch imports of power converters (CN 850440) from China, Taiwan and Vietnam. I checked that the monthly figures add up to the annual totals.
+- **Rates and rules.** The AI collected the freight rates (Drewry index, air rates), the ECB exchange rate and the customs rules (Article 23 VAT licence, duty rates by tariff code). Each value in `src/config.py` is labelled as a published SOURCE or my own ASSUMPTION, so it can be checked and changed.
+- **Code and charts.** The AI drafted the analysis and charts. I tested the break-even formula by hand on one row and ran the payload sensitivity (6 t to 12 t) to see how much the answer moves.
+- **Write-up.** The AI drafted this README; every number comes from the scripts.
+
+## Limits
+
+- These are country-level trade flows, not one company's shipments. A real importer would use its own invoices, weights and freight bills.
+- Freight rates are a snapshot at one point in time; container and air rates move a lot from month to month.
+- Customs duty depends on the exact tariff code of each product, which is why duty is shown as three cases (EUR 0 / 68.1m / 93.3m) rather than one number.
+- The cost of capital (10%), the transit times (40 days sea, 5 days air) and the VAT refund lag (55 days) are my assumptions; the break-even moves in line with both.
+
 ## Files
 
 | File | What it holds |
